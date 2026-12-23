@@ -143,6 +143,7 @@ footer img{height:36px;opacity:.4}
 .gig a{margin-left:auto;flex:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);text-decoration:none;border:1px solid var(--accent);padding:10px 16px}
 .gigs-empty{color:var(--dim);font-size:15px;font-weight:300}.gigs-empty strong{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:20px;color:var(--text);margin-bottom:6px}
 @media(max-width:768px){.gig{flex-wrap:wrap;gap:12px}.gig a{margin-left:0}}
+[hidden]{display:none!important}
 .press-cta{text-align:center;padding-top:0!important}
 
 /* galeria rotativa */
@@ -235,7 +236,7 @@ footer img{height:36px;opacity:.4}
     
     <a href="#live">En vivo</a> <a href="#gallery">Estudio</a> <a href="#videos">Videos</a>
     <a href="#music">Música</a>
-    <a href="#fechas">Fechas</a> <a href="#rider">Rider</a>
+    <a href="#fechas" hidden>Fechas</a> <a href="#rider">Rider</a>
     <a href="#booking">Booking</a>
   </div>
   <a href="#booking" class="nav-booking">Booking</a>
@@ -323,7 +324,7 @@ footer img{height:36px;opacity:.4}
   </div>
 </div>
 
-<div class="section" id="fechas">
+<div class="section" id="fechas" hidden>
   <div class="sec-label">Próximas fechas</div>
   <div id="gigs"><p class="gigs-empty">Cargando…</p></div>
 </div>
@@ -423,7 +424,7 @@ footer img{height:36px;opacity:.4}
 })();</script><script>
 (function () {
   var SHEET = '1FkqFs0dQRh92JSlmXLtQMuqh_gY-9vnSQw2eGwfIdUY', box = document.getElementById('gigs'), MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-  function empty(msg) { box.innerHTML = '<div class="gigs-empty"><strong>' + msg + '</strong>Consultá disponibilidad con el equipo de booking.</div>'; }
+  // sin fechas futuras (o sin poder leer la planilla) la seccion y el link del menu quedan ocultos
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function parseDate(c) {
     if (!c || c.v == null) return null; var v = c.v, a;
@@ -445,7 +446,8 @@ footer img{height:36px;opacity:.4}
       var gigs = (d.table.rows || []).map(function (r) { var c = r.c || []; return { d: parseDate(c[0]), name: txt(c[1]), where: txt(c[2]), city: txt(c[3]), url: safeUrl(txt(c[4])) }; })
         .filter(function (g) { return g.d && !isNaN(g.d) && g.d >= today && (g.name || g.where); })
         .sort(function (a, b) { return a.d - b.d; });
-      if (!gigs.length) return empty('Nuevas fechas muy pronto');
+      if (!gigs.length) return;
+      document.querySelectorAll('#fechas, a[href="#fechas"]').forEach(function (el) { el.hidden = false; });
       box.innerHTML = gigs.map(function (g) {
         var place = [g.where, g.city].filter(Boolean).map(esc).join(' · ');
         return '<div class="gig"><div class="gig-date"><span class="gig-d">' + String(g.d.getDate()).padStart(2, '0') + '</span><span class="gig-m">' + MES[g.d.getMonth()] + '<br>' + g.d.getFullYear() + '</span></div>' +
@@ -453,7 +455,7 @@ footer img{height:36px;opacity:.4}
           (g.url ? '<a href="' + g.url + '" target="_blank" rel="noopener">Info / Tickets ↗</a>' : '') + '</div>';
       }).join('');
     })
-    .catch(function () { empty('Agenda en actualización'); });
+    .catch(function () {});
 })();
 </script></body>
 </html>
