@@ -303,7 +303,7 @@ footer img{height:36px;opacity:.4}
 </div><div class="section" id="videos">
   <div class="sec-label">Videos en vivo</div>
   <div class="drops">
-    <video controls muted loop playsinline preload="metadata" poster="assets/n02.jpg" src="assets/n02.mp4"></video><video controls muted loop playsinline preload="metadata" poster="assets/v05.jpg" src="assets/v05.mp4"></video><video controls muted loop playsinline preload="metadata" poster="assets/v06.jpg" src="assets/v06.mp4"></video><video controls muted loop playsinline preload="metadata" poster="assets/v04.jpg" src="assets/v04.mp4"></video><video controls muted loop playsinline preload="metadata" poster="assets/v10.jpg" src="assets/v10.mp4"></video><video controls muted loop playsinline preload="metadata" poster="assets/v09.jpg" src="assets/v09.mp4"></video>
+    <video controls muted loop playsinline preload="metadata" poster="assets/n01d.jpg" src="assets/n01d.mp4"></video><video controls muted loop playsinline preload="metadata" poster="assets/v06d.jpg" src="assets/v06d.mp4"></video><video controls muted loop playsinline preload="metadata" poster="assets/v04d.jpg" src="assets/v04d.mp4"></video><video controls muted loop playsinline preload="metadata" poster="assets/v05d.jpg" src="assets/v05d.mp4"></video><video controls muted loop playsinline preload="metadata" poster="assets/v10d.jpg" src="assets/v10d.mp4"></video><video controls muted loop playsinline preload="metadata" poster="assets/v09d.jpg" src="assets/v09d.mp4"></video>
   </div>
   <div class="drops-label">Set completo · Lebrel</div>
   <iframe class="yt-set" src="https://www.youtube.com/embed/X29ZjoPEA8A?rel=0" title="EMME DJ Set - Lebrel" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -402,6 +402,15 @@ footer img{height:36px;opacity:.4}
 </script><script>document.querySelectorAll('[data-sc]').forEach(function (box) { var fr = box.querySelector('iframe'); box.querySelectorAll('.sc-opt').forEach(function (b) { b.addEventListener('click', function () { box.querySelectorAll('.sc-opt').forEach(function (o) { o.classList.remove('act'); }); b.classList.add('act'); fr.src = b.dataset.src; }); }); });</script><script>(function () {
   var vs = document.querySelectorAll('.drops video');
   vs.forEach(function (v) { v.muted = true; v.defaultMuted = true; });
+  // un solo video con sonido; al activarlo arranca de cero para escuchar la subida al drop
+  vs.forEach(function (v) {
+    var mudo = true;
+    v.addEventListener('volumechange', function () {
+      var ahora = v.muted || v.volume === 0;
+      if (mudo && !ahora) { vs.forEach(function (o) { if (o !== v) o.muted = true; }); v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      mudo = ahora;
+    });
+  });
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
